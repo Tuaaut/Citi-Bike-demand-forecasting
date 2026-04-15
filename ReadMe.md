@@ -3,19 +3,90 @@
 End-to-end machine learning demo for forecasting hourly Citi Bike demand at the
 station level.
 
-This project uses official Citi Bike trip history data, builds a complete
-station-hour demand panel, engineers lag-based forecasting features, compares
-multiple regression models with time-based AutoML validation, tracks the runs in
-MLflow, and serves the winning model through FastAPI with a Gradio UI.
+This project turns official Citi Bike trip data into a complete station-hour
+demand panel, engineers lag-based forecasting features, compares regression
+models with time-based AutoML validation, tracks experiments in MLflow, and
+serves the promoted model through FastAPI with a Gradio UI.
 
-## What This Project Predicts
+## Why This Project Matters
+
+This repository is designed to showcase an ML workflow that is easy to explain
+and practical to extend:
+
+- real public data source
+- time-aware forecasting setup
+- AutoML-based model selection
+- MLflow experiment tracking
+- FastAPI serving
+- Gradio demo interface
+- Docker packaging for deployment
+
+## What The Model Predicts
 
 The current target is:
 
 - `ride_count`: expected number of rides starting from a station during a given
   hour
 
-This is a regression problem, not classification or clustering.
+This is a:
+
+- `regression` problem
+
+It is not:
+
+- classification
+- clustering
+
+## Current Promoted Model
+
+The current promoted model is the AutoML-selected:
+
+- `ExtraTreesRegressor`
+
+The serving layer loads:
+
+- `artifacts/model.pkl`
+- `artifacts/station_id_mapping.json`
+- `artifacts/automl_summary.json`
+
+## UI Preview
+
+The project includes a FastAPI-served Gradio interface at `/ui`.
+
+![Citi Bike Demand Forecasting UI](<docs/UI-Preview .png>)
+
+## Architecture Summary
+
+```text
+Official Citi Bike Data
+        |
+        v
+download_tripdata_sample.py
+        |
+        v
+inspect_tripdata.py
+        |
+        v
+build_hourly_station_demand.py
+        |
+        v
+build_forecasting_features.py
+        |
+        v
+train_automl_demand_model.py
+        |
+        +--> MLflow logs params, metrics, runs, artifacts
+        |
+        +--> artifacts/model.pkl
+             artifacts/station_id_mapping.json
+             artifacts/automl_summary.json
+                    |
+                    v
+           FastAPI + Gradio UI
+                    |
+                    v
+                 /predict
+```
 
 ## Current Stack
 
@@ -28,17 +99,28 @@ This is a regression problem, not classification or clustering.
 - Interactive UI: Gradio
 - Packaging: Docker
 
-## Current Promoted Model
+## Forecasting Features Used
 
-The current deployed artifact is the AutoML-selected:
+The current model uses:
 
-- `ExtraTreesRegressor`
+- `station_code`
+- `hour_of_day`
+- `day_of_week`
+- `month`
+- `is_weekend`
+- `lag_1h`
+- `lag_24h`
+- `lag_168h`
+- `rolling_mean_24h`
+- `rolling_mean_168h`
+- `rolling_std_24h`
 
-The serving app loads:
+These features combine:
 
-- `artifacts/model.pkl`
-- `artifacts/station_id_mapping.json`
-- `artifacts/automl_summary.json`
+- calendar context
+- station identity
+- short-term and weekly demand history
+- recent demand variability
 
 ## Project Structure
 
@@ -60,7 +142,7 @@ Citi-Bike-demand-forecasting/
 └── requirements.txt
 ```
 
-## Setup
+## Quick Start
 
 Create and activate a virtual environment:
 
@@ -140,15 +222,6 @@ Then open:
 - OpenAPI docs: `http://127.0.0.1:8000/docs`
 - Gradio UI: `http://127.0.0.1:8000/ui`
 
-## End-to-End Verification
-
-The current app has been verified locally for:
-
-- `GET /`
-- `GET /model-info`
-- `POST /predict`
-- `GET /ui`
-
 ## Docker
 
 Build:
@@ -163,11 +236,28 @@ Run:
 docker run -p 8000:8000 citi-bike-demand-forecasting
 ```
 
+## End-to-End Verification
+
+The current app has been verified locally for:
+
+- `GET /`
+- `GET /model-info`
+- `POST /predict`
+- `GET /ui`
+- Dockerized runtime serving the same app successfully
+
 ## Notes
 
-- MLflow is used for tracking and comparison, not as the runtime inference
-  dependency for the API.
-- FastAPI serves the saved local artifact from `artifacts/model.pkl`.
+- MLflow is used for experiment tracking and comparison, not as the runtime
+  inference dependency for the API
+- FastAPI serves the saved local artifact from `artifacts/model.pkl`
 - The UI stays intentionally lightweight so the project emphasizes forecasting,
   AutoML, MLflow, and future retraining automation rather than heavy frontend
-  engineering.
+  engineering
+
+## More Detail
+
+For a fuller explanation of the objective, dataset, pipeline, features, and
+results, see:
+
+- [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)
