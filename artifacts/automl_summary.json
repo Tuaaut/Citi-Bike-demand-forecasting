@@ -1,0 +1,74 @@
+{
+  "best_model": "extra_trees",
+  "cv_mae_mean": 0.657853804887334,
+  "cv_rmse_mean": 1.2478288367776875,
+  "holdout_mae": 0.7928541017069455,
+  "holdout_rmse": 1.5049516891499366,
+  "test_days": 7,
+  "validation_days": 3,
+  "n_folds": 3,
+  "feature_cols": [
+    "station_code",
+    "hour_of_day",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_mean_24h",
+    "rolling_mean_168h",
+    "rolling_std_24h"
+  ],
+  "train_rows": 953667,
+  "test_rows": 375687,
+  "train_share": 0.717391304347826,
+  "test_share": 0.2826086956521739,
+  "candidate_results": [
+    {
+      "model_name": "random_forest_small",
+      "cv_mae_mean": 0.6685445275423421,
+      "cv_rmse_mean": 1.2772797189130138,
+      "params": {
+        "model_family": "RandomForestRegressor",
+        "n_estimators": 150,
+        "max_depth": 10,
+        "min_samples_leaf": 2
+      }
+    },
+    {
+      "model_name": "random_forest_large",
+      "cv_mae_mean": 0.6652032454224767,
+      "cv_rmse_mean": 1.2813340251474052,
+      "params": {
+        "model_family": "RandomForestRegressor",
+        "n_estimators": 250,
+        "max_depth": 14,
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "model_name": "extra_trees",
+      "cv_mae_mean": 0.657853804887334,
+      "cv_rmse_mean": 1.2478288367776875,
+      "params": {
+        "model_family": "ExtraTreesRegressor",
+        "n_estimators": 250,
+        "max_depth": 14,
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "model_name": "hist_gradient_boosting",
+      "cv_mae_mean": 0.6657082969822669,
+      "cv_rmse_mean": 1.2893145938879076,
+      "params": {
+        "model_family": "HistGradientBoostingRegressor",
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "max_iter": 250,
+        "min_samples_leaf": 20
+      }
+    }
+  ]
+}

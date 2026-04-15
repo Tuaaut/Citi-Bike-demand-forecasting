@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+# Local data and experiment outputs
+data/raw/
+data/processed/
+mlruns/
+artifacts/model.pkl
+
+# Local environment / editor noise
+.gradio/
