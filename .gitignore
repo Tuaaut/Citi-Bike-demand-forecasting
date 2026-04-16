@@ -13,3 +13,6 @@ artifacts/model.pkl
 
 # Local environment / editor noise
 .gradio/
+
+# Json Key
+secrets/
