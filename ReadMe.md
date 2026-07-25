@@ -19,7 +19,7 @@ and practical to extend:
 - MLflow experiment tracking
 - FastAPI serving
 - Gradio demo interface
-- Docker packaging for deployment
+- Docker packaging and Cloud Run deployment
 
 ## What The Model Predicts
 
@@ -52,6 +52,12 @@ The serving layer loads:
 ## UI Preview
 
 The project includes a FastAPI-served Gradio interface at `/ui`.
+
+Live application:
+
+- Gradio UI: https://citi-bike-demand-forecasting-863751637669.asia-southeast1.run.app/ui
+- API root: https://citi-bike-demand-forecasting-863751637669.asia-southeast1.run.app/
+- OpenAPI docs: https://citi-bike-demand-forecasting-863751637669.asia-southeast1.run.app/docs
 
 ![Citi Bike Demand Forecasting UI](<docs/UI-Preview .png>)
 
@@ -98,6 +104,8 @@ train_automl_demand_model.py
 - API: FastAPI
 - Interactive UI: Gradio
 - Packaging: Docker
+- Deployment: Google Cloud Run (`asia-southeast1`)
+- GCP project: `retail-bigquery-project-webapp`
 
 ## Forecasting Features Used
 
@@ -236,15 +244,30 @@ Run:
 docker run -p 8000:8000 citi-bike-demand-forecasting
 ```
 
+## Cloud Deployment
+
+The Dockerized application is deployed to Google Cloud Run:
+
+- GCP project: `retail-bigquery-project-webapp`
+- Cloud Run service: `citi-bike-demand-forecasting`
+- Region: `asia-southeast1`
+- Container registry: Artifact Registry repository `ml-apps`
+- Live UI: https://citi-bike-demand-forecasting-863751637669.asia-southeast1.run.app/ui
+
+The Cloud Run service hosts the FastAPI API and mounts the Gradio interface at
+`/ui`. Model inference uses the packaged artifacts included in the container;
+this application does not use BigQuery at runtime.
+
 ## End-to-End Verification
 
-The current app has been verified locally for:
+The current app has been verified locally and on Cloud Run for:
 
 - `GET /`
 - `GET /model-info`
 - `POST /predict`
 - `GET /ui`
 - Dockerized runtime serving the same app successfully
+- live Cloud Run UI returning HTTP `200`
 
 ## Notes
 

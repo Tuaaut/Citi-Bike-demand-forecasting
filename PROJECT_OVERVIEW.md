@@ -21,9 +21,10 @@ The project is being built in phases:
 2. download and inspect historical trip data
 3. build a trainable demand dataset
 4. engineer forecasting features
-5. train and evaluate a baseline model locally
-6. later add inference serving, containerization, deployment, and possibly
-   scheduled retraining
+5. train and evaluate models locally
+6. serve the promoted model through FastAPI and Gradio
+7. package the application with Docker and deploy it to Google Cloud Run
+8. later add scheduled retraining
 
 ## Data Source
 
@@ -330,9 +331,9 @@ includes:
 - `cv_mae_mean`: about `0.6579`
 - `cv_rmse_mean`: about `1.2478`
 
-These results confirm that the local end-to-end demand forecasting workflow is
-functioning and that the project now includes model comparison, not just a
-single fixed regressor.
+These results confirm that the end-to-end demand forecasting workflow is
+functioning and that the project now includes model comparison, API and UI
+serving, and a live Cloud Run deployment.
 
 ## Tools and Libraries Currently Used
 
@@ -343,10 +344,11 @@ single fixed regressor.
 - MLflow
 - certifi
 
-Project tooling prepared but not fully used yet:
-
 - FastAPI
 - Docker
+- Gradio
+- Google Cloud Run
+- Google Artifact Registry
 
 ## Current Project Status
 
@@ -362,31 +364,32 @@ The project has successfully completed:
 - MLflow tracking
 - FastAPI inference service
 - Gradio demo UI
+- Dockerized serving workflow
+- Cloud Run deployment in GCP project `retail-bigquery-project-webapp`
+- live UI at
+  `https://citi-bike-demand-forecasting-863751637669.asia-southeast1.run.app/ui`
 
 The project has not yet completed:
 
-- FastAPI inference service
-- prediction endpoint
-- web UI for the forecasting model
-- Dockerized serving workflow
-- cloud deployment
 - scheduled retraining
 
 ## Recommended Next Steps
 
-The next logical phase is to build the inference layer:
+The next logical phase is to automate model maintenance:
 
-1. finalize containerization and runtime documentation
-2. choose deployment target
-3. deploy the API/UI
-4. later add scheduled retraining
+1. define a retraining schedule and data window
+2. automate feature generation and model evaluation
+3. promote and redeploy a new model only after validation
+4. add deployment monitoring and rollback guidance
 
 ## Summary
 
-At this stage, the project is a working local machine learning forecasting
+At this stage, the project is a working end-to-end machine learning forecasting
 pipeline for Citi Bike demand. It transforms official Citi Bike trip data into
 an hourly station-level demand dataset, engineers forecasting features, trains
-a regression model, and tracks results with MLflow.
+and compares regression models, tracks results with MLflow, serves predictions
+through FastAPI and Gradio, and runs as a Dockerized application on Google Cloud
+Run in `asia-southeast1`.
 
-The foundation is now in place for model serving, deployment, and later
-automation.
+The remaining major automation step is scheduled retraining and controlled
+model promotion.
