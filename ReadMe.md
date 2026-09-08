@@ -139,7 +139,6 @@ Citi-Bike-demand-forecasting/
 │   ├── raw/
 │   └── processed/
 ├── mlruns/
-├── notebooks/
 ├── scripts/
 ├── src/
 │   ├── app/
@@ -155,8 +154,15 @@ Citi-Bike-demand-forecasting/
 Create and activate a virtual environment:
 
 ```bash
+# macOS / Linux
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+```powershell
+# Windows PowerShell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
@@ -169,7 +175,13 @@ python -m pip install -r requirements.txt
 If your local Python needs an explicit CA bundle for HTTPS requests:
 
 ```bash
+# macOS / Linux
 export SSL_CERT_FILE=$(python -m certifi)
+```
+
+```powershell
+# Windows PowerShell
+$env:SSL_CERT_FILE = python -m certifi
 ```
 
 ## Training Workflow
@@ -232,6 +244,12 @@ Then open:
 
 ## Docker
 
+Requires `artifacts/model.pkl`, `artifacts/station_id_mapping.json` and
+`artifacts/automl_summary.json` to already exist locally (run the Training
+Workflow above first) — `model.pkl` is gitignored (273 MB, and this repo is
+public), so a fresh `git clone` does not include it and the container will
+fail at startup without it.
+
 Build:
 
 ```bash
@@ -246,7 +264,10 @@ docker run -p 8000:8000 citi-bike-demand-forecasting
 
 ## Cloud Deployment
 
-The Dockerized application is deployed to Google Cloud Run:
+Deployed via `gcloud run deploy --source .` (Cloud Build builds the image on
+GCP directly from the local source, respecting `.gcloudignore`), not from a
+locally built image pushed by hand. The Dockerized application runs on Google
+Cloud Run:
 
 - GCP project: `retail-bigquery-project-webapp`
 - Cloud Run service: `citi-bike-demand-forecasting`

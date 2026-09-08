@@ -1,9 +1,13 @@
+.git
 .venv
 __pycache__
 *.pyc
 *.pyo
 *.pyd
 .DS_Store
+.gradio
 notebooks
 data/raw
+data/processed
 mlruns
+secrets
